@@ -1,0 +1,185 @@
+{
+  "info": {
+    "name": "School Registry API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://127.0.0.1:8000/api"
+    }
+  ],
+  "item": [
+    {
+      "name": "1. GET All Students (200)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/students",
+          "host": ["{{base_url}}"],
+          "path": ["students"]
+        }
+      }
+    },
+    {
+      "name": "2. GET Student by ID (200)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/students/1",
+          "host": ["{{base_url}}"],
+          "path": ["students", "1"]
+        }
+      }
+    },
+    {
+      "name": "3. GET Filter Students by Class",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/students?class_name=10A",
+          "host": ["{{base_url}}"],
+          "path": ["students"],
+          "query": [
+            {
+              "key": "class_name",
+              "value": "10A"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "4. POST Create Student (201)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"first_name\": \"Maria\",\n    \"last_name\": \"Petrova\",\n    \"email\": \"maria@example.com\",\n    \"faculty_number\": \"FN54321\",\n    \"class_name\": \"10A\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/students",
+          "host": ["{{base_url}}"],
+          "path": ["students"]
+        }
+      }
+    },
+    {
+      "name": "5. PUT Update Student (200)",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"first_name\": \"Maria\",\n    \"last_name\": \"Petrova\",\n    \"email\": \"maria@example.com\",\n    \"faculty_number\": \"FN54321\",\n    \"class_name\": \"11A\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/students/1",
+          "host": ["{{base_url}}"],
+          "path": ["students", "1"]
+        }
+      }
+    },
+    {
+      "name": "6. PATCH Partial Update Student (200)",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"class_name\": \"12A\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/students/1",
+          "host": ["{{base_url}}"],
+          "path": ["students", "1"]
+        }
+      }
+    },
+    {
+      "name": "7. DELETE Student (204)",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/students/1",
+          "host": ["{{base_url}}"],
+          "path": ["students", "1"]
+        }
+      }
+    },
+    {
+      "name": "Error 1: POST Invalid Data (400)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"first_name\": \"Samo Ime\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/students",
+          "host": ["{{base_url}}"],
+          "path": ["students"]
+        }
+      }
+    },
+    {
+      "name": "Error 2: GET Not Found (404)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/students/999",
+          "host": ["{{base_url}}"],
+          "path": ["students", "999"]
+        }
+      }
+    },
+    {
+      "name": "Error 3: POST Duplicate Email/FN (409)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"first_name\": \"Maria\",\n    \"last_name\": \"Petrova\",\n    \"email\": \"maria@example.com\",\n    \"faculty_number\": \"FN54321\",\n    \"class_name\": \"10A\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/students",
+          "host": ["{{base_url}}"],
+          "path": ["students"]
+        }
+      }
+    }
+  ]
+}
